@@ -1,0 +1,50 @@
+import tkinter as tk
+from tkinter import messagebox
+
+def calculate_discount():
+    try:
+        original_price = float(entry_price.get())
+        discount_percent = float(entry_discount.get())
+
+        if original_price < 0 or discount_percent < 0:
+            messagebox.showerror("Error", "Input tidak boleh negatif!")
+            return
+
+        discount_amount = original_price * (discount_percent / 100)
+        final_price = original_price - discount_amount
+
+        label_result.config(text=f"Final Price: Rp. {final_price:,.2f}")
+
+    except ValueError:
+        messagebox.showerror("Error", "Masukkan angka yang valid!")
+
+# Membuat window utama
+root = tk.Tk()
+root.title("Discount Calculator")
+root.geometry("350x250")
+root.resizable(False, False)
+
+# Label dan Entry Original Price
+label_price = tk.Label(root, text="Original Price:")
+label_price.pack(pady=(15, 5))
+
+entry_price = tk.Entry(root, width=25)
+entry_price.pack()
+
+# Label dan Entry Discount
+label_discount = tk.Label(root, text="Discount (%):")
+label_discount.pack(pady=(10, 5))
+
+entry_discount = tk.Entry(root, width=25)
+entry_discount.pack()
+
+# Tombol Calculate
+btn_calculate = tk.Button(root, text="Calculate", command=calculate_discount)
+btn_calculate.pack(pady=15)
+
+# Label Hasil
+label_result = tk.Label(root, text="Final Price: Rp. 0.00", font=("Arial", 10))
+label_result.pack()
+
+# Menjalankan aplikasi
+root.mainloop()
